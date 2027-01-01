@@ -1,0 +1,65 @@
+:root {
+  --ink: #17352f;
+  --soft-ink: #48635d;
+  --paper: #fbfdf9;
+  --mint: #dff1e6;
+  --green: #17694f;
+  --line: #b9d3c6;
+  --field-line: #6b877d;
+  --error: #a3271b;
+  --space-s: .75rem;
+  --space-m: 1.5rem;
+  --space-l: 3.5rem;
+  --radius: .5rem;
+  --tap: 2.75rem;
+}
+
+/* Phone layout. It is the default, so it needs no media query. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { max-width: 14ch; font-size: clamp(2.25rem, 9vw, 4rem); line-height: 1.05; letter-spacing: -.03em; }
+h2 { margin-bottom: var(--space-m); font-size: 1.75rem; line-height: 1.2; }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.site-header, main > section, .site-footer { padding-inline: max(1.25rem, (100% - 66rem) / 2); }
+
+.skip-link { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .75rem 1rem; background: var(--green); color: white; }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-m); padding-block: var(--space-s); }
+.brand { font-size: 1.125rem; font-weight: 700; }
+nav { display: flex; gap: var(--space-m); }
+nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--green); font-weight: 600; text-underline-offset: .25em; }
+
+main > section { padding-block: var(--space-l); }
+main > section > p { max-width: 55ch; }
+.intro { background: var(--mint); }
+.intro p { margin-top: var(--space-m); font-size: 1.1875rem; }
+
+.services { display: grid; gap: var(--space-m); margin: 0; padding: 0; list-style: none; }
+.services li { display: grid; align-content: start; gap: var(--space-s); padding-top: var(--space-m); border-top: 2px solid var(--green); }
+.price { color: var(--green); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+.hours { max-width: 32rem; }
+.hours div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-m); padding-block: var(--space-s); border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; }
+
+#hours { padding-top: 0; }
+#location { padding-top: 0; }
+address { margin-bottom: var(--space-s); font-size: 1.25rem; font-style: normal; font-weight: 600; }
+
+.site-footer { padding-block: var(--space-m); border-top: 1px solid var(--line); color: var(--soft-ink); font-size: .9375rem; }
+.site-footer p { max-width: 65ch; }
+
+/* Wider screens: services side by side. */
+@media (min-width: 48rem) {
+  .services { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
