@@ -6,6 +6,7 @@
   <title>Sampaguita Laundry | Wash, dry and fold by the kilo</title>
   <meta name="description" content="Prices, opening hours and location of Sampaguita Laundry, a fictional neighborhood laundry shop.">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,6 +45,29 @@
           <p>Bulky bedding, washed on its own. Ready in two days.</p>
         </li>
       </ul>
+    </section>
+
+    <section id="estimate">
+      <h2>Estimate your price</h2>
+      <form class="estimator" novalidate>
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service">
+            <option value="45">Wash, dry and fold</option>
+            <option value="90">Wash, dry and iron</option>
+            <option value="70">Blankets and comforters</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="weight">Weight in kilos</label>
+          <input id="weight" type="number" min="0.1" step="any" inputmode="decimal" aria-describedby="weight-hint weight-error">
+          <p class="hint" id="weight-hint">A full basket is often about 5 kilos.</p>
+          <p class="error" id="weight-error" role="alert"></p>
+        </div>
+        <button type="submit">Estimate price</button>
+        <output class="total" for="service weight"></output>
+      </form>
+      <noscript><p>The estimator needs JavaScript. Multiply your weight by the price per kilo instead.</p></noscript>
     </section>
 
     <section id="hours">
