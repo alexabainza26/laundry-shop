@@ -1,0 +1,12 @@
+# Private settings and keys
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies and system files
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
